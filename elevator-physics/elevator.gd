@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal returned_to_lobby
+signal passenger_exited
 
 const base_max_speed = 1500.0
 const base_accel = 1600.0
@@ -17,13 +19,31 @@ var target_floor = 0.0
 
 @onready var boarding_zone: Area2D = $boarding_area
 @onready var passenger_spot: Marker2D = $passenger_spot
-#@onready var speech: Label = $speech_text
 @onready var locked_x: float = position.x
 
 var current_passenger: Node2D = null
 var exiting_passenger: Node2D = null 
 
+var returning_to_lobby: bool = false
+
+func return_to_lobby() -> void:
+	returning_to_lobby = true
+	is_snapped = false
+	velocity.y = 0.0
+
 func _physics_process(delta: float) -> void:
+	if returning_to_lobby:
+		is_snapped = false
+		velocity.y = 0.0
+		var return_speed = base_max_speed * speed_multiplier
+		position.y = move_toward(position.y, first_floor_y, return_speed * delta)
+		
+		if is_equal_approx(position.y, first_floor_y):
+			position.y = first_floor_y
+			returning_to_lobby = false
+			returned_to_lobby.emit()
+		return
+	
 	var doors_open := false
 	if current_passenger != null and current_passenger.is_boarding:
 		doors_open = true
@@ -70,15 +90,19 @@ func handle_passengers() -> void:
 	
 	if current_passenger != null and current_passenger.is_riding:
 		if landed_floor == current_passenger.target_floor:
+			exiting_passenger = current_passenger
 			current_passenger.exit_elevator(get_parent(), global_position.x + 1000.0)
 			current_passenger = null
-			#speech.text = ""
 			return
 	
 	if current_passenger == null:
 		for body in boarding_zone.get_overlapping_bodies():
+			if body == exiting_passenger:
+				exiting_passenger = null
+				passenger_exited.emit()
+				continue
+			
 			if body.has_method("board_elevator") and body.current_floor == landed_floor:
 				current_passenger = body
 				body.board_elevator(self, passenger_spot)
 				break
-	

@@ -1,30 +1,50 @@
 extends Node2D
 
 @export var elevator: CharacterBody2D
-@export var max_levels: int = 11
-@export var level = 1
 
-@export var initial_multiplier: float = 1.0
-@export var multiplier_inc: float = 1.0
+var max_levels: int = 11
+@export var level = 1 
+
+var initial_multiplier: float = 1.0
+var multiplier_inc: float = 1.0
 
 @export var passsenger_scene: PackedScene
-@export var total_passengers: int = 5
-@export var min_spawn_count: int = 1
-@export var max_spawn_count: int = 3
-@export var spawn_x: float = 500.0
+var total_passengers: int = 5 # lonely obselete 5
+var min_spawn_count: int = 1
+var max_spawn_count: int = 3
+var spawn_x: float = 500.0
 
-@export var total_floors: int = 10
-@export var floor_height: float = 2080.0
-@export var first_floor_y: float = 0.0
-@export var floors_negative_y: bool = true
+var total_floors: int = 10
+var floor_height: float = 2080.0
+var first_floor_y: float = 0.0
 
 var spawned_count: int = 0
 var delivered_count: int = 0
 
+var time_limit: float = 90.0
+@export var timer_label: Label 
+
 @export var queue_label: Label
+@export var quota_label: Label
+
+@onready var level_timer: Timer = $level_timer
+
+@export var next_level_ui: Panel
+@export var next_level_button: Button
+@export var replay_level_button: Array[Button]
+@export var return_label: Label
+
+@export var win_game_ui: Panel
+@export var ending_button: Button
+
+@export var fail_level_ui: Panel
 
 func _process(_delta: float) -> void:
 	update_queue_display()
+	if not level_timer.is_stopped():
+		var mins := int(level_timer.time_left) / 60
+		var secs := int(level_timer.time_left) % 60
+		timer_label.text = "Time: %d:%02d" % [mins, secs]
 
 func update_queue_display() -> void:
 	if queue_label == null:
@@ -52,7 +72,20 @@ func update_queue_display() -> void:
 		
 	queue_label.text = "\n".join(lines)
 
-func _ready() -> void: 
+func _ready() -> void:
+	level_timer.one_shot = true
+	level_timer.timeout.connect(_on_timeout)
+	
+	next_level_ui.visible = false
+	next_level_button.pressed.connect(_on_next_level_button_pressed)
+	for button in replay_level_button:
+		button.pressed.connect(_on_replay_level_button_pressed)
+	
+	win_game_ui.visible = false
+	fail_level_ui.visible = false
+	ending_button.pressed.connect(_on_ending_button_pressed)
+	
+	elevator.returned_to_lobby.connect(_on_elevator_returned_to_lobby)
 	start_level(level) 
 
 func start_level(level_number: int) -> void:
@@ -61,10 +94,31 @@ func start_level(level_number: int) -> void:
 	spawned_count = 0
 	delivered_count = 0
 	
-	if elevator != null:
-		elevator.speed_multiplier = initial_multiplier + ((level - 1) * multiplier_inc)
+	elevator.speed_multiplier = initial_multiplier + ((level - 1) * multiplier_inc)
+	
+	level_timer.start(time_limit)
+	quota_label.text = "Delivered: %d/%d" % [delivered_count, total_passengers]
 	
 	spawn_random_wave()
+
+func _on_timeout() -> void: 
+	elevator.return_to_lobby()
+	
+	elevator.current_passenger.speech.text = "Oh."
+	
+	fail_level_ui.visible = true
+	for button in replay_level_button:
+		button.visible = false
+	
+func restart_current_level() -> void:
+	for passenger in get_tree().get_nodes_in_group("passengers"):
+		passenger.queue_free()
+	
+	elevator.current_passenger = null
+	if "exiting_passenger" in elevator:
+		elevator.exiting_passenger = null
+	
+	start_level(level)
 
 func spawn_random_wave() -> void:
 	var remaining_passengers := total_passengers - spawned_count
@@ -77,8 +131,6 @@ func spawn_random_wave() -> void:
 		spawn_passenger(spawn_x + (i * 150.0))
 
 func spawn_passenger(x_pos: float) -> void:
-	if passsenger_scene == null:
-		return
 		
 	spawned_count += 1
 	var new_passenger = passsenger_scene.instantiate()
@@ -96,8 +148,8 @@ func spawn_passenger(x_pos: float) -> void:
 	new_passenger.current_floor = start_floor
 	new_passenger.target_floor = end_floor
 	
-	var direction_sign := -1.0 if floors_negative_y else 1.0 # ***
-	var floor_y := first_floor_y + ((start_floor - 1) * floor_height * direction_sign)
+	var direction := -1.0 # ***
+	var floor_y := first_floor_y + ((start_floor - 1) * floor_height * direction)
 	
 	new_passenger.position = Vector2(x_pos, floor_y)
 	
@@ -109,14 +161,43 @@ func _on_passenger_delivered() -> void:
 		return
 		
 	delivered_count += 1
-	print("Delivered: ", delivered_count, " / ", total_passengers)
+	quota_label.text = "Delivered: %d/%d" % [delivered_count, total_passengers]
 	
 	if delivered_count >= total_passengers:
+		level_timer.stop()
 		if level < max_levels:
-			print("next level...")
-			await get_tree().create_timer(1.5).timeout
-			start_level(level + 1)
+			elevator.return_to_lobby()
+			next_level_ui.visible = true
+			next_level_button.visible = false
+			for button in replay_level_button:
+				button.visible = false
 		else:
-			print("YOU BEAT ALL 11 LEVELS!")
+			elevator.return_to_lobby()
+			win_game_ui.visible = true
 	else:
 		spawn_random_wave()
+
+func _on_elevator_returned_to_lobby() -> void:
+	return_label.visible = false
+
+	if next_level_ui.visible == true:
+		next_level_button.visible = true
+		for button in replay_level_button:
+			button.visible = true
+	if fail_level_ui.visible == true:
+		for button in replay_level_button:
+			button.visible = true
+
+func _on_next_level_button_pressed() -> void:
+	next_level_ui.visible = false
+	start_level(level + 1)
+	
+func _on_replay_level_button_pressed() -> void:
+	next_level_ui.visible = false
+	fail_level_ui.visible = false
+	win_game_ui.visible = false
+	restart_current_level()
+
+func _on_ending_button_pressed() -> void:
+	win_game_ui.visible = false
+	# hmmmmmm

@@ -16,10 +16,11 @@ var exit_target_x = 0.0
 
 func _ready() -> void:
 	add_to_group("passengers")
-	#if speech:
-		#speech.text = "Floor " + str(target_floor)
 		
 func board_elevator(elevator: CharacterBody2D, standing_spot: Node2D) -> void:
+	if not elevator.passenger_exited.is_connected(_on_exited):
+		elevator.passenger_exited.connect(_on_exited, CONNECT_ONE_SHOT)
+	
 	if is_boarding or is_riding:
 		return
 	is_boarding = true
@@ -31,22 +32,25 @@ func exit_elevator(world_parent: Node, exit_x: float) -> void:
 	is_riding = false
 	is_exiting = true
 	exit_target_x = exit_x
-	if speech:
-		speech.text = "Thanks."
+	speech.text = "Thanks."
 	reparent(world_parent)
+	$passenger_box.set_deferred("disabled", false)
 
 func _process(delta: float) -> void:
 	if is_boarding and ride_spot:
 		position.x = move_toward(position.x, ride_spot.position.x, walk_speed * delta)
 		if absf(position.x - ride_spot.position.x) < 2.0:
 			position.x = ride_spot.position.x
-			if speech:
-				speech.text = "Floor " + str(target_floor)
+			speech.text = "Floor " + str(target_floor)
 			is_boarding = false
 			is_riding = true
 	
 	elif is_exiting:
 		global_position.x = move_toward(global_position.x, exit_target_x, walk_speed * delta)
 		if absf(global_position.x - exit_target_x) < 2.0:
-			delivered.emit()
+			#delivered.emit()
 			queue_free()
+			
+func _on_exited() -> void:
+	if is_exiting:
+		delivered.emit()
