@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://emanu8wuy4s0"]
+
+[ext_resource type="FontFile" uid="uid://tptu8buhu5ux" path="res://ithaca-font/Ithaca-LVB75.ttf" id="1_x37cn"]
+
+[resource]
+default_font = ExtResource("1_x37cn")
+default_font_size = 50

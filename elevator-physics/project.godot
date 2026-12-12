@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom="uid://emanu8wuy4s0"
+
 [input]
 
 move_up={

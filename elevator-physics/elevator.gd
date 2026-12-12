@@ -8,23 +8,40 @@ const base_decel = 2000.0
 @export var speed_multiplier = 11.0 # let's crank to 11
 
 var floor_height = 2080.0 # 1 tile = 80px
-var first_floor_y = 0.0
+var first_floor_y = 0.0 
 var snap_range = 500.0 # game test this.... is it too hard at 11... (6.25 tiles)
 var snap_speed = 500.0 
 
 var is_snapped = false
 var target_floor = 0.0
 
+@onready var boarding_zone: Area2D = $boarding_area
+@onready var passenger_spot: Marker2D = $passenger_spot
+#@onready var speech: Label = $speech_text
+@onready var locked_x: float = position.x
+
+var current_passenger: Node2D = null
+var exiting_passenger: Node2D = null 
+
 func _physics_process(delta: float) -> void:
+	var doors_open := false
+	if current_passenger != null and current_passenger.is_boarding:
+		doors_open = true
+	if exiting_passenger != null and is_instance_valid(exiting_passenger) and exiting_passenger.is_exiting:
+		doors_open = true
+	
 	if Input.is_action_just_pressed("stop"):
 		if is_snapped:
-			is_snapped = false
+			if not doors_open:
+				is_snapped = false
 		else:
 			snap_closest_floor()
 	
 	if is_snapped:
 		velocity.y = 0.0
 		position.y = move_toward(position.y, target_floor, snap_speed * delta)
+		if is_equal_approx(position.y, target_floor):
+			handle_passengers()
 		return
 
 	var direction := Input.get_axis("move_up", "move_down")
@@ -47,3 +64,21 @@ func snap_closest_floor() -> void:
 	if dist <= snap_range:
 		target_floor = closest_y
 		is_snapped = true
+
+func handle_passengers() -> void:
+	var landed_floor = roundi(absf(position.y - first_floor_y) / floor_height) + 1
+	
+	if current_passenger != null and current_passenger.is_riding:
+		if landed_floor == current_passenger.target_floor:
+			current_passenger.exit_elevator(get_parent(), global_position.x + 1000.0)
+			current_passenger = null
+			#speech.text = ""
+			return
+	
+	if current_passenger == null:
+		for body in boarding_zone.get_overlapping_bodies():
+			if body.has_method("board_elevator") and body.current_floor == landed_floor:
+				current_passenger = body
+				body.board_elevator(self, passenger_spot)
+				break
+	

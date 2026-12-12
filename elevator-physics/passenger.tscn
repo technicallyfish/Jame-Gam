@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://inorlpa3xv1t"]
+
+[ext_resource type="Script" uid="uid://wvl7h733t0on" path="res://passenger.gd" id="1_rejbp"]
+[ext_resource type="Texture2D" uid="uid://bxi3nmpkec6i2" path="res://passenger_test.png" id="2_56jbx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4il7"]
+size = Vector2(117, 329.5)
+
+[node name="passenger" type="CharacterBody2D" unique_id=950729073]
+script = ExtResource("1_rejbp")
+
+[node name="passenger_sprite" type="Sprite2D" parent="." unique_id=353240391]
+position = Vector2(0, 75)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("2_56jbx")
+
+[node name="passenger_box" type="CollisionShape2D" parent="." unique_id=728742735]
+position = Vector2(0, 72.25)
+shape = SubResource("RectangleShape2D_v4il7")
+
+[node name="speech_text" type="Label" parent="." unique_id=2122782952]
+unique_name_in_owner = true
+offset_left = 53.0
+offset_top = -186.0
+offset_right = 139.0
+offset_bottom = -149.0
