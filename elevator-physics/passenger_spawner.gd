@@ -2,6 +2,10 @@ extends Node2D
 
 @export var elevator: CharacterBody2D
 @export var max_levels: int = 11
+@export var level = 1
+
+@export var initial_multiplier: float = 1.0
+@export var multiplier_inc: float = 1.0
 
 @export var passsenger_scene: PackedScene
 @export var total_passengers: int = 5
@@ -49,7 +53,17 @@ func update_queue_display() -> void:
 	queue_label.text = "\n".join(lines)
 
 func _ready() -> void: 
-	print("My queue label is: ", queue_label)
+	start_level(level) 
+
+func start_level(level_number: int) -> void:
+	level = level_number
+	total_passengers = level_number
+	spawned_count = 0
+	delivered_count = 0
+	
+	if elevator != null:
+		elevator.speed_multiplier = initial_multiplier + ((level - 1) * multiplier_inc)
+	
 	spawn_random_wave()
 
 func spawn_random_wave() -> void:
@@ -98,6 +112,11 @@ func _on_passenger_delivered() -> void:
 	print("Delivered: ", delivered_count, " / ", total_passengers)
 	
 	if delivered_count >= total_passengers:
-		print("LEVEL COMPLETE!")
+		if level < max_levels:
+			print("next level...")
+			await get_tree().create_timer(1.5).timeout
+			start_level(level + 1)
+		else:
+			print("YOU BEAT ALL 11 LEVELS!")
 	else:
 		spawn_random_wave()
