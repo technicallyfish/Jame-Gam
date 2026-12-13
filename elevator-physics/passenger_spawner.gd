@@ -8,7 +8,8 @@ var max_levels: int = 11
 var initial_multiplier: float = 1.0
 var multiplier_inc: float = 1.0
 
-@export var passsenger_scene: PackedScene
+@export var normal_passsenger_scene: PackedScene
+@export var variation_passsenger_scenes: Array[PackedScene]
 var total_passengers: int = 5 # lonely obselete 5
 var min_spawn_count: int = 1
 var max_spawn_count: int = 3
@@ -33,11 +34,14 @@ var time_limit: float = 90.0
 @export var next_level_button: Button
 @export var replay_level_button: Array[Button]
 @export var return_label: Label
+@export var wait_label: Label
 
 @export var win_game_ui: Panel
 @export var ending_button: Button
 
 @export var fail_level_ui: Panel
+
+@export var bg_music: AudioStreamPlayer2D
 
 func _process(_delta: float) -> void:
 	update_queue_display()
@@ -86,6 +90,9 @@ func _ready() -> void:
 	ending_button.pressed.connect(_on_ending_button_pressed)
 	
 	elevator.returned_to_lobby.connect(_on_elevator_returned_to_lobby)
+	
+	bg_music.pitch_scale = 1.0
+	
 	start_level(level) 
 
 func start_level(level_number: int) -> void:
@@ -94,7 +101,10 @@ func start_level(level_number: int) -> void:
 	spawned_count = 0
 	delivered_count = 0
 	
+	elevator.menu_open = false
 	elevator.speed_multiplier = initial_multiplier + ((level - 1) * multiplier_inc)
+	
+	bg_music.pitch_scale = 1.0 + (0.075 * (level - 1))
 	
 	level_timer.start(time_limit)
 	quota_label.text = "Delivered: %d/%d" % [delivered_count, total_passengers]
@@ -102,6 +112,10 @@ func start_level(level_number: int) -> void:
 	spawn_random_wave()
 
 func _on_timeout() -> void: 
+	if elevator.current_passenger.is_boarding:
+		while elevator.current_passenger.is_boarding:
+			await get_tree().process_frame
+	
 	elevator.return_to_lobby()
 	
 	elevator.current_passenger.speech.text = "Oh."
@@ -113,6 +127,11 @@ func _on_timeout() -> void:
 func restart_current_level() -> void:
 	for passenger in get_tree().get_nodes_in_group("passengers"):
 		passenger.queue_free()
+	
+	elevator.returning_to_lobby = false
+	elevator.is_snapped = false
+	elevator.velocity.y = 0.0
+	elevator.position.y = elevator.first_floor_y
 	
 	elevator.current_passenger = null
 	if "exiting_passenger" in elevator:
@@ -131,9 +150,15 @@ func spawn_random_wave() -> void:
 		spawn_passenger(spawn_x + (i * 150.0))
 
 func spawn_passenger(x_pos: float) -> void:
-		
 	spawned_count += 1
-	var new_passenger = passsenger_scene.instantiate()
+	
+	var passenger_scene: PackedScene
+	if spawned_count == 1 or randf() < 0.10: # *** NORMAL PASSENGER % 
+		passenger_scene = normal_passsenger_scene
+	else:
+		passenger_scene = variation_passsenger_scenes.pick_random()
+		
+	var new_passenger = passenger_scene.instantiate()
 	
 	var start_floor: int
 	if spawned_count == 1:
@@ -174,17 +199,21 @@ func _on_passenger_delivered() -> void:
 		else:
 			elevator.return_to_lobby()
 			win_game_ui.visible = true
+			elevator.menu_open = true
 	else:
 		spawn_random_wave()
 
 func _on_elevator_returned_to_lobby() -> void:
 	return_label.visible = false
-
+	wait_label.visible = false
+	
 	if next_level_ui.visible == true:
+		elevator.menu_open = true
 		next_level_button.visible = true
 		for button in replay_level_button:
 			button.visible = true
 	if fail_level_ui.visible == true:
+		elevator.menu_open = true
 		for button in replay_level_button:
 			button.visible = true
 
@@ -200,4 +229,5 @@ func _on_replay_level_button_pressed() -> void:
 
 func _on_ending_button_pressed() -> void:
 	win_game_ui.visible = false
-	# hmmmmmm
+	elevator.menu_open = false
+	get_tree().change_scene_to_file("res://ending.tscn")

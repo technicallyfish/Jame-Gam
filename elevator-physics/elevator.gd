@@ -1,11 +1,9 @@
 extends CharacterBody2D
 
 signal returned_to_lobby
-signal passenger_exited
 
 const base_max_speed = 1500.0
 const base_accel = 1600.0
-const base_decel = 2000.0 
 
 @export var speed_multiplier = 11.0 # let's crank to 11
 
@@ -25,6 +23,10 @@ var current_passenger: Node2D = null
 var exiting_passenger: Node2D = null 
 
 var returning_to_lobby: bool = false
+var menu_open: bool = false
+
+@export var mc: CharacterBody2D
+var is_ending: bool = false
 
 func return_to_lobby() -> void:
 	returning_to_lobby = true
@@ -32,6 +34,16 @@ func return_to_lobby() -> void:
 	velocity.y = 0.0
 
 func _physics_process(delta: float) -> void:
+	if is_ending:
+		return
+	
+	if mc != null: # mc doesn't exist on levels scene 
+		if mc.instructions_ui.visible == true:
+			return
+	
+	if menu_open:
+		return
+	
 	if returning_to_lobby:
 		is_snapped = false
 		velocity.y = 0.0
@@ -63,12 +75,16 @@ func _physics_process(delta: float) -> void:
 		if is_equal_approx(position.y, target_floor):
 			handle_passengers()
 		return
-
+	
 	var direction := Input.get_axis("move_up", "move_down")
 	
-	var current_max_speed = base_max_speed * speed_multiplier
-	var current_accel = base_accel * speed_multiplier
-	#var current_decel = base_decel * speed_multiplier
+	var penalty := 0.0
+	if current_passenger != null and (current_passenger.is_boarding or current_passenger.is_riding):
+		penalty = current_passenger.multiplier_penalty
+	var effective_multiplier := maxf(speed_multiplier - penalty, 0.5)
+	
+	var current_max_speed = base_max_speed * effective_multiplier
+	var current_accel = base_accel * effective_multiplier
 	
 	if direction:
 		velocity.y = move_toward(velocity.y, direction * current_max_speed, current_accel * delta)
@@ -88,21 +104,23 @@ func snap_closest_floor() -> void:
 func handle_passengers() -> void:
 	var landed_floor = roundi(absf(position.y - first_floor_y) / floor_height) + 1
 	
+	if landed_floor == 11 and not is_ending:
+		start_ending()
+		return
+	
 	if current_passenger != null and current_passenger.is_riding:
 		if landed_floor == current_passenger.target_floor:
-			exiting_passenger = current_passenger
 			current_passenger.exit_elevator(get_parent(), global_position.x + 1000.0)
 			current_passenger = null
 			return
 	
 	if current_passenger == null:
 		for body in boarding_zone.get_overlapping_bodies():
-			if body == exiting_passenger:
-				exiting_passenger = null
-				passenger_exited.emit()
-				continue
-			
 			if body.has_method("board_elevator") and body.current_floor == landed_floor:
 				current_passenger = body
 				body.board_elevator(self, passenger_spot)
 				break
+				
+func start_ending() -> void:
+	is_ending = true
+	mc.exit_elevator(get_parent(), global_position.x + 1500.0)

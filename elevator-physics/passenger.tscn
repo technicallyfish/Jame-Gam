@@ -19,7 +19,6 @@ position = Vector2(0, 72.25)
 shape = SubResource("RectangleShape2D_v4il7")
 
 [node name="speech_text" type="Label" parent="." unique_id=2122782952]
-unique_name_in_owner = true
 offset_left = 53.0
 offset_top = -186.0
 offset_right = 139.0

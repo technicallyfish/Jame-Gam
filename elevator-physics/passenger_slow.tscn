@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://rj3vksg2lqxp"]
+
+[ext_resource type="PackedScene" uid="uid://inorlpa3xv1t" path="res://passenger.tscn" id="1_fx0rp"]
+[ext_resource type="Texture2D" uid="uid://brjvkcdq1o7o0" path="res://passenger_slow_test.png" id="2_y3hle"]
+
+[node name="passenger" unique_id=950729073 instance=ExtResource("1_fx0rp")]
+walk_speed = 170.0
+
+[node name="passenger_sprite" parent="." index="0" unique_id=353240391]
+texture = ExtResource("2_y3hle")
