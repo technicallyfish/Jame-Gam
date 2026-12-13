@@ -14,3 +14,7 @@ texture = ExtResource("2_y3hle")
 [node name="passenger_sprite_left" parent="." index="1" unique_id=1738387711]
 position = Vector2(0, 103.00001)
 texture = ExtResource("3_apo84")
+
+[node name="speech_text" parent="." index="3" unique_id=2122782952]
+offset_top = -155.0
+offset_bottom = -110.0

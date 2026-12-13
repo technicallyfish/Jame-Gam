@@ -28,6 +28,8 @@ var menu_open: bool = false
 @export var mc: CharacterBody2D
 var is_ending: bool = false
 
+@export var elevator_ding: AudioStreamPlayer2D
+
 func return_to_lobby() -> void:
 	returning_to_lobby = true
 	is_snapped = false
@@ -68,6 +70,7 @@ func _physics_process(delta: float) -> void:
 				is_snapped = false
 		else:
 			snap_closest_floor()
+			elevator_ding.play() 
 	
 	if is_snapped:
 		velocity.y = 0.0

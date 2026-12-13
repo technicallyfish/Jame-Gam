@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bs6gofg7mhjjq"
-path="res://.godot/imported/bc_main_menu.png-90f3228727a80717dea4bc46ac19da1b.ctex"
+uid="uid://bvahkgj03r0v2"
+path="res://.godot/imported/sprite_pass_wizard_right.png-c63d4b6c3aef37c9be52d43f471e4f40.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://bc_main_menu.png"
-dest_files=["res://.godot/imported/bc_main_menu.png-90f3228727a80717dea4bc46ac19da1b.ctex"]
+source_file="res://sprite_pass_wizard_right.png"
+dest_files=["res://.godot/imported/sprite_pass_wizard_right.png-c63d4b6c3aef37c9be52d43f471e4f40.ctex"]
 
 [params]
 

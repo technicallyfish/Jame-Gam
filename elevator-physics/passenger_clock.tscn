@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://buc45fvsdsgct"]
+
+[ext_resource type="PackedScene" uid="uid://inorlpa3xv1t" path="res://passenger.tscn" id="1_gdmjf"]
+[ext_resource type="Texture2D" uid="uid://bvahkgj03r0v2" path="res://sprite_pass_wizard_right.png" id="2_suei6"]
+[ext_resource type="Texture2D" uid="uid://icg7otss25rd" path="res://sprite_pass_wizard_left.png" id="3_c1n26"]
+
+[node name="passenger" unique_id=950729073 instance=ExtResource("1_gdmjf")]
+multiplier_penalty = -8.0
+speech_clocks = true
+
+[node name="passenger_sprite_right" parent="." index="0" unique_id=353240391]
+position = Vector2(0, 98)
+texture = ExtResource("2_suei6")
+
+[node name="passenger_sprite_left" parent="." index="1" unique_id=1738387711]
+position = Vector2(0, 98.00001)
+texture = ExtResource("3_c1n26")
+
+[node name="speech_text" parent="." index="3" unique_id=2122782952]
+offset_top = -72.0
+offset_bottom = -27.0

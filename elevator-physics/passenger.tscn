@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://wvl7h733t0on" path="res://passenger.gd" id="1_rejbp"]
 [ext_resource type="Texture2D" uid="uid://chxsxrrk2omd" path="res://sprite_pass_normal_left.png" id="2_56jbx"]
 [ext_resource type="Texture2D" uid="uid://e6vfxapfdjla" path="res://sprite_pass_normal_right.png" id="2_rejbp"]
+[ext_resource type="Texture2D" uid="uid://d2lrwahkr1e5y" path="res://sprite_speech_bubble.png" id="4_whif3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v4il7"]
 size = Vector2(117, 329.5)
@@ -25,7 +26,16 @@ position = Vector2(0, 72.25)
 shape = SubResource("RectangleShape2D_v4il7")
 
 [node name="speech_text" type="Label" parent="." unique_id=2122782952]
-offset_left = 53.0
+z_index = 2
+offset_left = 71.0
 offset_top = -186.0
-offset_right = 139.0
-offset_bottom = -149.0
+offset_right = 206.0
+offset_bottom = -141.0
+theme_override_colors/font_color = Color(0.03137255, 0.05882353, 0.13725491, 1)
+text = "Thanks."
+horizontal_alignment = 1
+
+[node name="SpriteSpeechBubble" type="Sprite2D" parent="speech_text" unique_id=706691413]
+z_index = -1
+position = Vector2(67, 39)
+texture = ExtResource("4_whif3")

@@ -1,5 +1,7 @@
 extends Node2D
 
+signal all_passengers_gone
+
 @export var elevator: CharacterBody2D
 
 var max_levels: int = 11
@@ -22,10 +24,15 @@ var first_floor_y: float = 0.0
 var spawned_count: int = 0
 var delivered_count: int = 0
 
+var passenger_gone = false
+
 var time_limit: float = 90.0
 @export var timer_label: Label 
 
-@export var queue_label: Label
+@export var queue_container: HBoxContainer
+@export var light_on: Texture2D
+@export var light_off: Texture2D
+
 @export var quota_label: Label
 
 @onready var level_timer: Timer = $level_timer
@@ -49,33 +56,47 @@ func _process(_delta: float) -> void:
 	if not level_timer.is_stopped():
 		var mins := int(level_timer.time_left) / 60
 		var secs := int(level_timer.time_left) % 60
-		timer_label.text = "Time: %d:%02d" % [mins, secs]
+		timer_label.text = "%d:%02d" % [mins, secs]
+	#if queue_label == null:
+		#return
+		#
+	#var floor_counts := {}
+#
+	#for passenger in get_tree().get_nodes_in_group("passengers"):
+		#if not passenger.is_boarding and not passenger.is_riding and not passenger.is_exiting:
+			#var floor: int = passenger.current_floor
+			#floor_counts[floor] = floor_counts.get(floor, 0) + 1
+	#
+	#if floor_counts.is_empty():
+		#queue_label.text = "WAITING:\nNone"
+		#return
+	#
+	## sorting
+	#var floors := floor_counts.keys()
+	#floors.sort()
+	#floors.reverse()
+	#
+	#var lines: Array[String] = ["WAITING:"]
+	#for floor in floors:
+		#lines.append("Floor " + str(floor) + ": " + str(floor_counts[floor]))
+		#
+	#queue_label.text = "\n".join(lines)
 
 func update_queue_display() -> void:
-	if queue_label == null:
-		return
-		
-	var floor_counts := {}
+	var occupied_floors := {}
 
 	for passenger in get_tree().get_nodes_in_group("passengers"):
 		if not passenger.is_boarding and not passenger.is_riding and not passenger.is_exiting:
-			var floor: int = passenger.current_floor
-			floor_counts[floor] = floor_counts.get(floor, 0) + 1
-	
-	if floor_counts.is_empty():
-		queue_label.text = "WAITING:\nNone"
-		return
-	
-	# sorting
-	var floors := floor_counts.keys()
-	floors.sort()
-	floors.reverse()
-	
-	var lines: Array[String] = ["WAITING:"]
-	for floor in floors:
-		lines.append("Floor " + str(floor) + ": " + str(floor_counts[floor]))
-		
-	queue_label.text = "\n".join(lines)
+			occupied_floors[passenger.current_floor] = true
+			
+	var slots := queue_container.get_children()
+	for i in range(slots.size()):
+		var slot := slots[i] as TextureRect
+		var floor_number := i + 1
+		if occupied_floors.has(floor_number):
+			slot.texture = light_on
+		else:
+			slot.texture = light_off
 
 func _ready() -> void:
 	level_timer.one_shot = true
@@ -101,6 +122,7 @@ func start_level(level_number: int) -> void:
 	total_passengers = level_number
 	spawned_count = 0
 	delivered_count = 0
+	passenger_gone = false
 	
 	elevator.menu_open = false
 	elevator.speed_multiplier = initial_multiplier + ((level - 1) * multiplier_inc)
@@ -115,6 +137,10 @@ func start_level(level_number: int) -> void:
 func _on_timeout() -> void: 
 	if elevator.current_passenger.is_boarding:
 		while elevator.current_passenger.is_boarding:
+			await get_tree().process_frame
+	
+	if elevator.current_passenger.is_exiting:
+		while elevator.current_passenger.is_exiting:
 			await get_tree().process_frame
 	
 	elevator.return_to_lobby()
@@ -180,6 +206,7 @@ func spawn_passenger(x_pos: float) -> void:
 	new_passenger.position = Vector2(x_pos, floor_y)
 	
 	new_passenger.delivered.connect(_on_passenger_delivered)
+	new_passenger.disappeared.connect(_on_passenger_disappeared)
 	get_parent().call_deferred("add_child", new_passenger)
 	
 func _on_passenger_delivered() -> void:
@@ -192,20 +219,28 @@ func _on_passenger_delivered() -> void:
 	if delivered_count >= total_passengers:
 		level_timer.stop()
 		if level < max_levels:
-			elevator.return_to_lobby()
 			next_level_ui.visible = true
-			return_label.visible = true
 			wait_label.visible = true
+			return_label.visible = false
 			faster_label.visible = false
 			next_level_button.visible = false
 			for button in replay_level_button:
 				button.visible = false
-		else:
+			await all_passengers_gone
 			elevator.return_to_lobby()
+			return_label.visible = true
+		else:
 			win_game_ui.visible = true
 			elevator.menu_open = true
+			await all_passengers_gone
+			elevator.return_to_lobby()
 	else:
 		spawn_random_wave()
+
+func _on_passenger_disappeared() -> void:
+	if delivered_count == total_passengers:
+		passenger_gone = true
+		all_passengers_gone.emit()
 
 func _on_elevator_returned_to_lobby() -> void:
 	return_label.visible = false

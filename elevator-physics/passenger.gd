@@ -1,11 +1,13 @@
 extends CharacterBody2D
 
 signal delivered
+signal disappeared
 
 @export var current_floor = 1
 @export var target_floor = 2
 @export var walk_speed = 350.0
 @export var multiplier_penalty = 0.0
+@export var speech_clocks = false 
 
 @onready var speech = $speech_text
 @onready var left_texture = $passenger_sprite_left
@@ -18,10 +20,13 @@ var is_exiting = false
 var ride_spot = null
 var exit_target_x = 0.0
 
+var clocks = ["🕐", "🕑", "🕒", "🕓", "🕔", "🕕", "🕖", "🕗", "🕘", "🕙"]
+
 func _ready() -> void:
 	add_to_group("passengers")
 	left_texture.visible = true
 	right_texture.visible = false
+	speech.visible = false
 	
 func board_elevator(elevator: CharacterBody2D, standing_spot: Node2D) -> void:
 	
@@ -36,7 +41,10 @@ func exit_elevator(world_parent: Node, exit_x: float) -> void:
 	is_riding = false
 	is_exiting = true
 	exit_target_x = exit_x
-	speech.text = "Thanks."
+	if speech_clocks:
+		speech.text = ":D"
+	else:
+		speech.text = "Thanks."
 	reparent(world_parent)
 	$passenger_box.set_deferred("disabled", false)
 	
@@ -47,7 +55,11 @@ func _process(delta: float) -> void:
 		position.x = move_toward(position.x, ride_spot.position.x, walk_speed * delta)
 		if absf(position.x - ride_spot.position.x) < 2.0:
 			position.x = ride_spot.position.x
-			speech.text = "Floor " + str(target_floor)
+			speech.visible = true
+			if speech_clocks:
+				speech.text = clocks[target_floor - 1]
+			else: 
+				speech.text = "Floor " + str(target_floor)
 			is_boarding = false
 			is_riding = true
 			right_texture.visible = true
@@ -56,4 +68,5 @@ func _process(delta: float) -> void:
 	elif is_exiting:
 		global_position.x = move_toward(global_position.x, exit_target_x, walk_speed * delta)
 		if absf(global_position.x - exit_target_x) < 2.0:
+			disappeared.emit()
 			queue_free()
