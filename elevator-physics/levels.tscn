@@ -31,7 +31,10 @@
 [ext_resource type="Texture2D" uid="uid://bd5ysy7alrp1" path="res://asset_queue_none.png" id="27_q4lp6"]
 [ext_resource type="PackedScene" uid="uid://buc45fvsdsgct" path="res://passenger_clock.tscn" id="27_r5oj1"]
 [ext_resource type="Texture2D" uid="uid://6ayboss524ka" path="res://asset_queue_waiting.png" id="28_nxcir"]
+[ext_resource type="Script" uid="uid://c8dkn5w0ioba2" path="res://level_timer.gd" id="31_q2hfx"]
 [ext_resource type="Texture2D" uid="uid://brp5iolxp4xqi" path="res://icon_restart.png" id="32_gf6yp"]
+[ext_resource type="AudioStream" uid="uid://b2ikf6y70mifd" path="res://losetrumpet.wav" id="32_mfcco"]
+[ext_resource type="AudioStream" uid="uid://dsutr8mlwwf4s" path="res://clock_ticking.wav" id="32_q2hfx"]
 [ext_resource type="Texture2D" uid="uid://bnui7lk0tj0en" path="res://icon_home.png" id="33_3sg4u"]
 [ext_resource type="Texture2D" uid="uid://bx4kp3gn821w0" path="res://icon_settings.png" id="34_q2hfx"]
 
@@ -316,7 +319,18 @@ ending_button = NodePath("../CanvasLayer/win_game_ui/ending")
 fail_level_ui = NodePath("../CanvasLayer/fail_level_ui")
 bg_music = NodePath("../elevator/AudioStreamPlayer2D")
 
-[node name="level_timer" type="Timer" parent="passenger_spawner" unique_id=1633982204]
+[node name="level_timer" type="Timer" parent="passenger_spawner" unique_id=1633982204 node_paths=PackedStringArray("countdown", "game_over", "fail_ui")]
+script = ExtResource("31_q2hfx")
+countdown = NodePath("AudioStreamPlayer")
+game_over = NodePath("AudioStreamPlayer2")
+fail_ui = NodePath("../../CanvasLayer/fail_level_ui")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="passenger_spawner/level_timer" unique_id=750028871]
+stream = ExtResource("32_mfcco")
+volume_db = -10.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="passenger_spawner/level_timer" unique_id=1947617567]
+stream = ExtResource("32_q2hfx")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1711298220]
 

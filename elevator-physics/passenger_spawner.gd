@@ -26,7 +26,7 @@ var delivered_count: int = 0
 
 var passenger_gone = false
 
-var time_limit: float = 90.0
+var time_limit: float = 71.0
 @export var timer_label: Label 
 
 @export var queue_container: HBoxContainer
@@ -111,17 +111,14 @@ func start_level(level_number: int) -> void:
 	spawn_random_wave()
 
 func _on_timeout() -> void: 
-	if elevator.current_passenger.is_boarding:
-		while elevator.current_passenger.is_boarding:
-			await get_tree().process_frame
-	
-	if elevator.current_passenger.is_exiting:
-		while elevator.current_passenger.is_exiting:
+	if is_instance_valid(elevator.current_passenger) and (elevator.current_passenger.is_boarding or elevator.current_passenger.is_exiting):
+		while elevator.current_passenger.is_boarding or elevator.current_passenger.is_exiting: 
 			await get_tree().process_frame
 	
 	elevator.return_to_lobby()
 	
-	elevator.current_passenger.speech.text = "Oh."
+	if is_instance_valid(elevator.current_passenger):
+		elevator.current_passenger.speech.text = "Oh."
 	
 	fail_level_ui.visible = true
 	for button in replay_level_button:
