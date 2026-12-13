@@ -29,6 +29,9 @@
 [ext_resource type="Texture2D" uid="uid://ctl51ew77do4c" path="res://tile_number_vb.png" id="17_uy15y"]
 [ext_resource type="Texture2D" uid="uid://mh5bx354b8vj" path="res://tile_number_vt.png" id="18_5ou2w"]
 [ext_resource type="AudioStream" uid="uid://buv7rk7pr578w" path="res://elevatording.ogg" id="22_h6gk5"]
+[ext_resource type="Texture2D" uid="uid://brp5iolxp4xqi" path="res://icon_restart.png" id="30_iotg1"]
+[ext_resource type="Texture2D" uid="uid://bnui7lk0tj0en" path="res://icon_home.png" id="31_boelh"]
+[ext_resource type="Texture2D" uid="uid://bx4kp3gn821w0" path="res://icon_settings.png" id="32_sd5ey"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_h4o4s"]
 texture = ExtResource("3_uvbhr")
@@ -513,18 +516,68 @@ split_offsets = PackedInt32Array(0, 0)
 [node name="restart" type="Button" parent="CanvasLayer/pause_menu/HSplitContainer" unique_id=789385408]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "🔄"
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/pause_menu/HSplitContainer/restart" unique_id=9547325]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.25
+offset_top = -32.75
+offset_right = 33.25
+offset_bottom = 32.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("30_iotg1")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="menu" type="Button" parent="CanvasLayer/pause_menu/HSplitContainer" unique_id=663897489]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "☰"
+text = "	"
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/pause_menu/HSplitContainer/menu" unique_id=1363761661]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.25
+offset_top = -32.75
+offset_right = 33.25
+offset_bottom = 32.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("31_boelh")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="options" type="Button" parent="CanvasLayer/pause_menu/HSplitContainer" unique_id=501090917]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "⚙
+text = "
 "
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/pause_menu/HSplitContainer/options" unique_id=380652623]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.25
+offset_top = -32.75
+offset_right = 33.25
+offset_bottom = 32.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("32_sd5ey")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="resume" type="Button" parent="CanvasLayer/pause_menu" unique_id=335329656]
 layout_mode = 1

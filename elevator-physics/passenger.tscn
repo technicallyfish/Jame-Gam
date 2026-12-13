@@ -3,13 +3,26 @@
 [ext_resource type="Script" uid="uid://wvl7h733t0on" path="res://passenger.gd" id="1_rejbp"]
 [ext_resource type="Texture2D" uid="uid://chxsxrrk2omd" path="res://sprite_pass_normal_left.png" id="2_56jbx"]
 [ext_resource type="Texture2D" uid="uid://e6vfxapfdjla" path="res://sprite_pass_normal_right.png" id="2_rejbp"]
+[ext_resource type="Texture2D" uid="uid://bq23c7vmarrhj" path="res://clock_2.png" id="3_vntjr"]
+[ext_resource type="Texture2D" uid="uid://d31la4ol520ji" path="res://clock_3.png" id="4_dryi8"]
 [ext_resource type="Texture2D" uid="uid://d2lrwahkr1e5y" path="res://sprite_speech_bubble.png" id="4_whif3"]
+[ext_resource type="Texture2D" uid="uid://24j1yi1uo07i" path="res://clock_4.png" id="5_dhmdq"]
+[ext_resource type="Texture2D" uid="uid://bsvysxge23nw6" path="res://clock_1.png" id="5_e6dfi"]
+[ext_resource type="Texture2D" uid="uid://gdj7erexrptu" path="res://clock_5.png" id="6_nlyop"]
+[ext_resource type="Texture2D" uid="uid://d2ebjn4jfuake" path="res://clock_6.png" id="7_k6lcd"]
+[ext_resource type="Texture2D" uid="uid://nplwoi2nf4t6" path="res://clock_7.png" id="8_rij0p"]
+[ext_resource type="Texture2D" uid="uid://c5fase5w6viku" path="res://clock_8.png" id="9_vjb7l"]
+[ext_resource type="Texture2D" uid="uid://dv3j1m7svfegm" path="res://clock_9.png" id="10_5y7j8"]
+[ext_resource type="Texture2D" uid="uid://bpaebgvgxyre6" path="res://clock_10.png" id="11_jyqbi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v4il7"]
 size = Vector2(117, 329.5)
 
-[node name="passenger" type="CharacterBody2D" unique_id=950729073]
+[node name="passenger" type="CharacterBody2D" unique_id=950729073 node_paths=PackedStringArray("clock_container", "clock_texture")]
 script = ExtResource("1_rejbp")
+clock_container = NodePath("BoxContainer")
+clock_texture = NodePath("BoxContainer/clock_texture")
+clock_sprites = Array[Texture2D]([ExtResource("5_e6dfi"), ExtResource("3_vntjr"), ExtResource("4_dryi8"), ExtResource("5_dhmdq"), ExtResource("6_nlyop"), ExtResource("7_k6lcd"), ExtResource("8_rij0p"), ExtResource("9_vjb7l"), ExtResource("10_5y7j8"), ExtResource("11_jyqbi")])
 
 [node name="passenger_sprite_right" type="Sprite2D" parent="." unique_id=353240391]
 position = Vector2(0, 72)
@@ -39,3 +52,24 @@ horizontal_alignment = 1
 z_index = -1
 position = Vector2(67, 39)
 texture = ExtResource("4_whif3")
+
+[node name="BoxContainer" type="BoxContainer" parent="." unique_id=733744841]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 101.5
+offset_top = -198.5
+offset_right = 174.5
+offset_bottom = -125.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+
+[node name="clock_texture" type="TextureRect" parent="BoxContainer" unique_id=1304337932]
+z_index = 2
+layout_mode = 2
+size_flags_horizontal = 3
+texture = ExtResource("5_e6dfi")
+expand_mode = 1

@@ -19,3 +19,7 @@ texture = ExtResource("3_c1n26")
 [node name="speech_text" parent="." index="3" unique_id=2122782952]
 offset_top = -72.0
 offset_bottom = -27.0
+
+[node name="BoxContainer" parent="." index="4" unique_id=733744841]
+offset_top = -85.5
+offset_bottom = -12.5

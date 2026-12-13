@@ -31,6 +31,9 @@
 [ext_resource type="Texture2D" uid="uid://bd5ysy7alrp1" path="res://asset_queue_none.png" id="27_q4lp6"]
 [ext_resource type="PackedScene" uid="uid://buc45fvsdsgct" path="res://passenger_clock.tscn" id="27_r5oj1"]
 [ext_resource type="Texture2D" uid="uid://6ayboss524ka" path="res://asset_queue_waiting.png" id="28_nxcir"]
+[ext_resource type="Texture2D" uid="uid://brp5iolxp4xqi" path="res://icon_restart.png" id="32_gf6yp"]
+[ext_resource type="Texture2D" uid="uid://bnui7lk0tj0en" path="res://icon_home.png" id="33_3sg4u"]
+[ext_resource type="Texture2D" uid="uid://bx4kp3gn821w0" path="res://icon_settings.png" id="34_q2hfx"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tl6rj"]
 texture = ExtResource("1_48rmr")
@@ -631,6 +634,7 @@ text = "Shift Complete"
 horizontal_alignment = 1
 
 [node name="next_level_ui" type="Panel" parent="CanvasLayer" unique_id=738869685]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -807,7 +811,6 @@ text = "ran out of time..."
 horizontal_alignment = 1
 
 [node name="pause_menu" type="Panel" parent="CanvasLayer" unique_id=733821928 node_paths=PackedStringArray("restart_button", "main_menu_button", "options_button", "resume_button", "passenger_spawner")]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -840,23 +843,73 @@ offset_right = 131.5
 offset_bottom = 43.5
 grow_horizontal = 2
 grow_vertical = 2
-split_offsets = PackedInt32Array(0, 0)
+split_offsets = PackedInt32Array(2, -1)
+split_offset = 2
 
 [node name="restart" type="Button" parent="CanvasLayer/pause_menu/HSplitContainer" unique_id=1232917528]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "🔄"
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer/pause_menu/HSplitContainer/restart" unique_id=1867257923]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.25
+offset_top = -32.75
+offset_right = 33.25
+offset_bottom = 32.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("32_gf6yp")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="menu" type="Button" parent="CanvasLayer/pause_menu/HSplitContainer" unique_id=1007849071]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "☰"
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer/pause_menu/HSplitContainer/menu" unique_id=1345617287]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.25
+offset_top = -32.75
+offset_right = 33.25
+offset_bottom = 32.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("33_3sg4u")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="options" type="Button" parent="CanvasLayer/pause_menu/HSplitContainer" unique_id=647696014]
 layout_mode = 2
 size_flags_horizontal = 3
-text = "⚙
+text = "
 "
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer/pause_menu/HSplitContainer/options" unique_id=1050681801]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.25
+offset_top = -32.75
+offset_right = 33.25
+offset_bottom = 32.75
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("34_q2hfx")
+expand_mode = 1
+stretch_mode = 4
 
 [node name="resume" type="Button" parent="CanvasLayer/pause_menu" unique_id=1053520461]
 layout_mode = 1

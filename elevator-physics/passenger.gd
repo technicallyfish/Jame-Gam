@@ -10,6 +10,10 @@ signal disappeared
 @export var multiplier_penalty = 0.0
 @export var speech_clocks = false 
 
+@export var clock_container: BoxContainer
+@export var clock_texture: TextureRect 
+@export var clock_sprites: Array[Texture2D]
+
 @onready var speech = $speech_text
 @onready var left_texture = $passenger_sprite_left
 @onready var right_texture = $passenger_sprite_right
@@ -21,13 +25,14 @@ var is_exiting = false
 var ride_spot = null
 var exit_target_x = 0.0
 
-var clocks = ["🕐", "🕑", "🕒", "🕓", "🕔", "🕕", "🕖", "🕗", "🕘", "🕙"]
+#var clocks = ["🕐", "🕑", "🕒", "🕓", "🕔", "🕕", "🕖", "🕗", "🕘", "🕙"]
 
 func _ready() -> void:
 	add_to_group("passengers")
 	left_texture.visible = true
 	right_texture.visible = false
 	speech.visible = false
+	clock_texture.visible = false
 	
 func board_elevator(elevator: CharacterBody2D, standing_spot: Node2D) -> void:
 	
@@ -43,7 +48,8 @@ func exit_elevator(world_parent: Node, exit_x: float) -> void:
 	is_exiting = true
 	exit_target_x = exit_x
 	if speech_clocks:
-		speech.text = ":D"
+		clock_texture.visible = false
+		speech.text = "^-^"
 	else:
 		speech.text = "Thanks."
 	reparent(world_parent)
@@ -58,7 +64,10 @@ func _process(delta: float) -> void:
 			position.x = ride_spot.position.x
 			speech.visible = true
 			if speech_clocks:
-				speech.text = clocks[target_floor - 1]
+				#speech.text = clocks[target_floor - 1]
+				clock_texture.visible = true
+				speech.text = " "
+				clock_texture.texture = clock_sprites[target_floor - 1]
 			else: 
 				speech.text = "Floor " + str(target_floor)
 			is_boarding = false
