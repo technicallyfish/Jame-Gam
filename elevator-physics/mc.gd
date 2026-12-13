@@ -7,6 +7,8 @@ extends CharacterBody2D
 @export var main_menu_button: Button
 @export var restart_button: Button
 @export var mc_sprite: Sprite2D
+@export var left_texture: Texture2D
+@export var right_texture: Texture2D
 
 @export var elevator_sprite: Sprite2D 
 @export var unpossessed_elevator: Texture2D
@@ -49,8 +51,9 @@ func exit_elevator(world_parent: Node, exit_x: float) -> void:
 	while absf(global_position.x - hesitate_x) > 2.0:
 		global_position.x = move_toward(global_position.x, hesitate_x, SLOW_SPEED * get_process_delta_time())
 		await get_tree().process_frame
-	
+	mc_sprite.texture = left_texture
 	await get_tree().create_timer(1.0).timeout
+	mc_sprite.texture = right_texture
 	is_exiting = true
 
 func _process(delta: float) -> void:

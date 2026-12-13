@@ -153,7 +153,7 @@ func spawn_passenger(x_pos: float) -> void:
 	spawned_count += 1
 	
 	var passenger_scene: PackedScene
-	if spawned_count == 1 or randf() < 0.10: # *** NORMAL PASSENGER % 
+	if spawned_count == 1 or randf() < 0.40: # *** NORMAL PASSENGER % 
 		passenger_scene = normal_passsenger_scene
 	else:
 		passenger_scene = variation_passsenger_scenes.pick_random()
@@ -193,6 +193,8 @@ func _on_passenger_delivered() -> void:
 		if level < max_levels:
 			elevator.return_to_lobby()
 			next_level_ui.visible = true
+			return_label.visible = true
+			wait_label.visible = true
 			next_level_button.visible = false
 			for button in replay_level_button:
 				button.visible = false

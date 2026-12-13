@@ -8,6 +8,9 @@ signal delivered
 @export var multiplier_penalty = 0.0
 
 @onready var speech = $speech_text
+@onready var left_texture = $passenger_sprite_left
+@onready var right_texture = $passenger_sprite_right
+
 
 var is_boarding = false
 var is_riding = false
@@ -17,7 +20,9 @@ var exit_target_x = 0.0
 
 func _ready() -> void:
 	add_to_group("passengers")
-		
+	left_texture.visible = true
+	right_texture.visible = false
+	
 func board_elevator(elevator: CharacterBody2D, standing_spot: Node2D) -> void:
 	
 	if is_boarding or is_riding:
@@ -45,6 +50,8 @@ func _process(delta: float) -> void:
 			speech.text = "Floor " + str(target_floor)
 			is_boarding = false
 			is_riding = true
+			right_texture.visible = true
+			left_texture.visible = false
 	
 	elif is_exiting:
 		global_position.x = move_toward(global_position.x, exit_target_x, walk_speed * delta)

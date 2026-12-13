@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://inorlpa3xv1t"]
 
 [ext_resource type="Script" uid="uid://wvl7h733t0on" path="res://passenger.gd" id="1_rejbp"]
-[ext_resource type="Texture2D" uid="uid://bxi3nmpkec6i2" path="res://passenger_test.png" id="2_56jbx"]
+[ext_resource type="Texture2D" uid="uid://chxsxrrk2omd" path="res://sprite_pass_normal_left.png" id="2_56jbx"]
+[ext_resource type="Texture2D" uid="uid://e6vfxapfdjla" path="res://sprite_pass_normal_right.png" id="2_rejbp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v4il7"]
 size = Vector2(117, 329.5)
@@ -9,8 +10,13 @@ size = Vector2(117, 329.5)
 [node name="passenger" type="CharacterBody2D" unique_id=950729073]
 script = ExtResource("1_rejbp")
 
-[node name="passenger_sprite" type="Sprite2D" parent="." unique_id=353240391]
-position = Vector2(0, 75)
+[node name="passenger_sprite_right" type="Sprite2D" parent="." unique_id=353240391]
+position = Vector2(0, 73)
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("2_rejbp")
+
+[node name="passenger_sprite_left" type="Sprite2D" parent="." unique_id=1738387711]
+position = Vector2(0, 73)
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("2_56jbx")
 

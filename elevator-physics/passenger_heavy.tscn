@@ -1,10 +1,16 @@
 [gd_scene format=3 uid="uid://geiphdb822yv"]
 
 [ext_resource type="PackedScene" uid="uid://inorlpa3xv1t" path="res://passenger.tscn" id="1_tvblb"]
-[ext_resource type="Texture2D" uid="uid://cynp271l1o3hc" path="res://passenger_heavy_test.png" id="2_3cbti"]
+[ext_resource type="Texture2D" uid="uid://buh51b3ya0yl5" path="res://sprite_pass_heavy_right.png" id="2_3cbti"]
+[ext_resource type="Texture2D" uid="uid://dvxevl48qhhft" path="res://sprite_pass_heavy_left.png" id="3_gkfo5"]
 
 [node name="passenger" unique_id=950729073 instance=ExtResource("1_tvblb")]
 multiplier_penalty = 7.0
 
-[node name="passenger_sprite" parent="." index="0" unique_id=353240391]
+[node name="passenger_sprite_right" parent="." index="0" unique_id=353240391]
+position = Vector2(0, 78)
 texture = ExtResource("2_3cbti")
+
+[node name="passenger_sprite_left" parent="." index="1" unique_id=1738387711]
+position = Vector2(0, 78)
+texture = ExtResource("3_gkfo5")

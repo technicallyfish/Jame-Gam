@@ -1,9 +1,9 @@
 [gd_scene format=4 uid="uid://cl8n3dlwkyeg0"]
 
-[ext_resource type="Texture2D" uid="uid://8qvartwie3p6" path="res://elevator_filler.jpeg" id="1_5k54k"]
 [ext_resource type="Texture2D" uid="uid://bgsd367fuelk1" path="res://tile_blue.jpeg" id="1_48rmr"]
 [ext_resource type="Script" uid="uid://dscg7uxssluun" path="res://elevator.gd" id="1_hbfth"]
 [ext_resource type="AudioStream" uid="uid://b7txrvpemna0" path="res://elevator_music.wav" id="2_x8mww"]
+[ext_resource type="Texture2D" uid="uid://hevaxwbeyffl" path="res://sprite_elevator.png" id="3_04tao"]
 [ext_resource type="Script" uid="uid://broadfmupkpt" path="res://passenger_spawner.gd" id="4_02xe8"]
 [ext_resource type="PackedScene" uid="uid://inorlpa3xv1t" path="res://passenger.tscn" id="5_xv4fl"]
 [ext_resource type="Script" uid="uid://c0aylap07e1o8" path="res://pause_menu.tscn.gd" id="6_b0aun"]
@@ -45,7 +45,7 @@ offset = Vector2(1000, 0)
 zoom = Vector2(0.3, 0.3)
 
 [node name="elevator_sprite" type="Sprite2D" parent="elevator" unique_id=385457308]
-texture = ExtResource("1_5k54k")
+texture = ExtResource("3_04tao")
 
 [node name="elevator_box" type="CollisionShape2D" parent="elevator" unique_id=1479525969]
 shape = SubResource("RectangleShape2D_jnehr")
@@ -67,6 +67,7 @@ tile_set = SubResource("TileSet_jnehr")
 [node name="passenger_spawner" type="Node2D" parent="." unique_id=176321246 node_paths=PackedStringArray("elevator", "timer_label", "queue_label", "quota_label", "next_level_ui", "next_level_button", "replay_level_button", "return_label", "wait_label", "win_game_ui", "ending_button", "fail_level_ui", "bg_music")]
 script = ExtResource("4_02xe8")
 elevator = NodePath("../elevator")
+level = 11
 normal_passsenger_scene = ExtResource("5_xv4fl")
 variation_passsenger_scenes = Array[PackedScene]([ExtResource("7_04tao"), ExtResource("8_283no")])
 timer_label = NodePath("../CanvasLayer/timer_label")
