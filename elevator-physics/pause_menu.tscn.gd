@@ -29,17 +29,17 @@ func _unhandled_input(event: InputEvent) -> void:
 			visible = pause_state
 		
 			# *** FIX INSTRUCTIONS OVERLAPPING BUG
-			if get_tree().current_scene.scene_file_path != "res://ending.tscn": 
-				for menu in [passenger_spawner.next_level_ui, passenger_spawner.fail_level_ui, passenger_spawner.win_game_ui]:
-					if menu.visible:
-						previous_menu = menu
-						menu.visible = false
-						break
+			if get_tree().current_scene.scene_file_path != "res://ending.tscn" and get_tree().current_scene.scene_file_path != "res://tutorial.tscn": 
+					for menu in [passenger_spawner.next_level_ui, passenger_spawner.fail_level_ui, passenger_spawner.win_game_ui]:
+						if menu.visible:
+							previous_menu = menu
+							menu.visible = false
+							break
 
 func _on_restart_button_pressed() -> void:
 	get_tree().paused = false
 	visible = false
-	if get_tree().current_scene.scene_file_path == "res://ending.tscn": 
+	if get_tree().current_scene.scene_file_path == "res://ending.tscn" or get_tree().current_scene.scene_file_path == "res://tutorial.tscn": 
 		get_tree().reload_current_scene()
 	else:
 		passenger_spawner.restart_current_level()

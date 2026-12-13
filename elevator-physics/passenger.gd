@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal delivered
+signal boarded
 signal disappeared
 
 @export var current_floor = 1
@@ -64,6 +65,7 @@ func _process(delta: float) -> void:
 			is_riding = true
 			right_texture.visible = true
 			left_texture.visible = false
+			boarded.emit()
 	
 	elif is_exiting:
 		global_position.x = move_toward(global_position.x, exit_target_x, walk_speed * delta)

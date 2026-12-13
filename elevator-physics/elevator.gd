@@ -70,7 +70,6 @@ func _physics_process(delta: float) -> void:
 				is_snapped = false
 		else:
 			snap_closest_floor()
-			elevator_ding.play() 
 	
 	if is_snapped:
 		velocity.y = 0.0
@@ -103,6 +102,7 @@ func snap_closest_floor() -> void:
 	if dist <= snap_range:
 		target_floor = closest_y
 		is_snapped = true
+		elevator_ding.play()
 
 func handle_passengers() -> void:
 	var landed_floor = roundi(absf(position.y - first_floor_y) / floor_height) + 1

@@ -57,30 +57,6 @@ func _process(_delta: float) -> void:
 		var mins := int(level_timer.time_left) / 60
 		var secs := int(level_timer.time_left) % 60
 		timer_label.text = "%d:%02d" % [mins, secs]
-	#if queue_label == null:
-		#return
-		#
-	#var floor_counts := {}
-#
-	#for passenger in get_tree().get_nodes_in_group("passengers"):
-		#if not passenger.is_boarding and not passenger.is_riding and not passenger.is_exiting:
-			#var floor: int = passenger.current_floor
-			#floor_counts[floor] = floor_counts.get(floor, 0) + 1
-	#
-	#if floor_counts.is_empty():
-		#queue_label.text = "WAITING:\nNone"
-		#return
-	#
-	## sorting
-	#var floors := floor_counts.keys()
-	#floors.sort()
-	#floors.reverse()
-	#
-	#var lines: Array[String] = ["WAITING:"]
-	#for floor in floors:
-		#lines.append("Floor " + str(floor) + ": " + str(floor_counts[floor]))
-		#
-	#queue_label.text = "\n".join(lines)
 
 func update_queue_display() -> void:
 	var occupied_floors := {}
@@ -200,8 +176,7 @@ func spawn_passenger(x_pos: float) -> void:
 	new_passenger.current_floor = start_floor
 	new_passenger.target_floor = end_floor
 	
-	var direction := -1.0 # ***
-	var floor_y := first_floor_y + ((start_floor - 1) * floor_height * direction)
+	var floor_y := first_floor_y + ((start_floor - 1) * floor_height * -1.0)
 	
 	new_passenger.position = Vector2(x_pos, floor_y)
 	
