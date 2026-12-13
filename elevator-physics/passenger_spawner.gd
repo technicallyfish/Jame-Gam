@@ -35,6 +35,7 @@ var time_limit: float = 90.0
 @export var replay_level_button: Array[Button]
 @export var return_label: Label
 @export var wait_label: Label
+@export var faster_label: Label
 
 @export var win_game_ui: Panel
 @export var ending_button: Button
@@ -195,6 +196,7 @@ func _on_passenger_delivered() -> void:
 			next_level_ui.visible = true
 			return_label.visible = true
 			wait_label.visible = true
+			faster_label.visible = false
 			next_level_button.visible = false
 			for button in replay_level_button:
 				button.visible = false
@@ -211,6 +213,7 @@ func _on_elevator_returned_to_lobby() -> void:
 	
 	if next_level_ui.visible == true:
 		elevator.menu_open = true
+		faster_label.visible = true
 		next_level_button.visible = true
 		for button in replay_level_button:
 			button.visible = true

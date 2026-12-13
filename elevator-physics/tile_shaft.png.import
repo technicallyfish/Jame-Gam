@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://hevaxwbeyffl"
-path="res://.godot/imported/sprite_elevator.png-500be6a50fe04f1c40c4c0ad664f565a.ctex"
+uid="uid://d4b51fljibww7"
+path="res://.godot/imported/tile_shaft.png-53eca7d57a80fd5061719f4dff89f948.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprite_elevator.png"
-dest_files=["res://.godot/imported/sprite_elevator.png-500be6a50fe04f1c40c4c0ad664f565a.ctex"]
+source_file="res://tile_shaft.png"
+dest_files=["res://.godot/imported/tile_shaft.png-53eca7d57a80fd5061719f4dff89f948.ctex"]
 
 [params]
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dhs782r2dd68" path="res://main_menu.gd" id="1_06t4h"]
 [ext_resource type="AudioStream" uid="uid://d18k3g8u1d0lw" path="res://two_left_socks.ogg" id="2_7vrkn"]
+[ext_resource type="Texture2D" uid="uid://bs6gofg7mhjjq" path="res://bc_main_menu.png" id="3_fu7sn"]
 
 [node name="main_menu" type="Control" unique_id=1519324491 node_paths=PackedStringArray("play_button", "options_button")]
 layout_mode = 3
@@ -23,8 +24,46 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -17.0
+offset_right = -17.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("3_fu7sn")
+
+[node name="Label" type="Label" parent="." unique_id=859045111]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -124.0
+offset_top = -290.0
+offset_right = 560.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 300
+text = "NET"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=2055877542]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = -158.0
+offset_right = 549.0
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 89
+text = "
+ACCELERATION"
+horizontal_alignment = 1
 
 [node name="play_button" type="Button" parent="." unique_id=1532889010]
 layout_mode = 1
@@ -33,10 +72,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -116.5
-offset_top = -38.0
-offset_right = 116.5
-offset_bottom = 44.0
+offset_left = 34.0
+offset_top = 73.0
+offset_right = 368.5
+offset_bottom = 155.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Play"
@@ -48,10 +87,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -117.5
-offset_top = 58.0
-offset_right = 115.5
-offset_bottom = 140.0
+offset_left = 34.0
+offset_top = 169.0
+offset_right = 368.0
+offset_bottom = 251.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Options"

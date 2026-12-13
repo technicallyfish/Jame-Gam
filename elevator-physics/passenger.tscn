@@ -11,12 +11,12 @@ size = Vector2(117, 329.5)
 script = ExtResource("1_rejbp")
 
 [node name="passenger_sprite_right" type="Sprite2D" parent="." unique_id=353240391]
-position = Vector2(0, 73)
+position = Vector2(0, 72)
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("2_rejbp")
 
 [node name="passenger_sprite_left" type="Sprite2D" parent="." unique_id=1738387711]
-position = Vector2(0, 73)
+position = Vector2(0, 72)
 scale = Vector2(0.95, 0.95)
 texture = ExtResource("2_56jbx")
 
